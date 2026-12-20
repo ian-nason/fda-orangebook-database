@@ -1,0 +1,89 @@
+{
+  "attach_file": "fda-orangebook.duckdb",
+  "build": {
+    "built_at": "2026-12-20T17:52:19Z",
+    "command": "/home/inason/datapond-maintenance/datapond-build/src/datapond_build/publish.py --db fda-orangebook.duckdb --card card.yaml --dictionary DICTIONARY.md --dataset-id fda-orangebook --source-manifest source-manifest.json --data-date-range 2026_11 Orange Book edition (FDA Last-Modified 2026-12-11) --manifest-out evidence/release-manifest.json",
+    "environment": "python 3.12.3, duckdb 1.5.5, Linux x86_64",
+    "git_commit": "e8ac7194c1db2eaa674d48d8610bc95a537baaca"
+  },
+  "coverage": {
+    "data_date_range": "2026_11 Orange Book edition (FDA Last-Modified 2026-12-11)"
+  },
+  "dataset_id": "fda-orangebook",
+  "dictionary_file": "DICTIONARY.md",
+  "files": [
+    {
+      "bytes": 3944448,
+      "name": "fda-orangebook.duckdb",
+      "role": "database",
+      "sha256": "539b249fcdb929d8a7c5d2aa9e6bd0e0697a191e2557442eb1ea62d0d9f86ca6"
+    },
+    {
+      "bytes": 3185,
+      "name": "DICTIONARY.md",
+      "role": "dictionary",
+      "sha256": "95794c18ca3418338cb4e1cc1cde162053d403fe73578f5b9a39eaa4446b2883"
+    }
+  ],
+  "hf_repo": "Nason/fda-orangebook-database",
+  "manifest_version": 1,
+  "rights": {
+    "license": "other",
+    "license_link": "https://www.fda.gov/about-fda/about-website/website-policies",
+    "license_name": "us-government-works-fda"
+  },
+  "schema": {
+    "table_rows": {
+      "exclusivity": 2480,
+      "patent": 22833,
+      "products": 49166
+    },
+    "tables": 3,
+    "total_rows": 74479
+  },
+  "sources": {
+    "dataset": "fda-orangebook",
+    "edition": "2026_11",
+    "predecessor_not_reproduced": {
+      "label": "2026_10 private bulk build",
+      "status": "source ZIP discarded without an immutable locator; builder code unrecoverable; identities recorded for reconciliation only",
+      "zip_bytes": 1104034,
+      "zip_sha256": "d4dbc9d85df4fbd78c5e448f130a55b05054f529d2054a46df10735437792241"
+    },
+    "rights": "US government work, public domain per https://www.fda.gov/about-fda/about-website/website-policies (includes FDA's website disclaimer)",
+    "sources": [
+      {
+        "bytes": 1110221,
+        "filename": "EOBZIP_2026_11.zip",
+        "last_modified": "Fri, 11 Dec 2026 17:28:09 GMT",
+        "members": [
+          "products.txt",
+          "patent.txt",
+          "exclusivity.txt"
+        ],
+        "name": "Orange Book Data Files (EOBZIP)",
+        "page": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+        "retrieved_at_utc": "2026-12-20T17:39:12+00:00",
+        "sha256": "6fcd9fda20cbfde1f089722b80e90cb1b5ff57d772685205c68b16eef9f920da",
+        "url": "https://www.fda.gov/media/76860/download?attachment"
+      }
+    ]
+  },
+  "verified": {
+    "data_revision": "a48cd7bfe391c425dc8ced6962006d389b975a93",
+    "methods": {
+      "DICTIONARY.md": "git-blob-sha1",
+      "README.md": "git-blob-sha1",
+      "fda-orangebook.duckdb": "lfs-sha256",
+      "release-manifest.json": "git-blob-sha1"
+    },
+    "revision": "62f29dfba73f990b9ab2774b8ba9cd3407652d9b",
+    "urls": {
+      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/fda-orangebook-database/resolve/62f29dfba73f990b9ab2774b8ba9cd3407652d9b/DICTIONARY.md",
+      "README.md": "https://huggingface.co/datasets/Nason/fda-orangebook-database/resolve/62f29dfba73f990b9ab2774b8ba9cd3407652d9b/README.md",
+      "fda-orangebook.duckdb": "https://huggingface.co/datasets/Nason/fda-orangebook-database/resolve/62f29dfba73f990b9ab2774b8ba9cd3407652d9b/fda-orangebook.duckdb",
+      "release-manifest.json": "https://huggingface.co/datasets/Nason/fda-orangebook-database/resolve/62f29dfba73f990b9ab2774b8ba9cd3407652d9b/release-manifest.json"
+    },
+    "verified_at": "2026-12-20T17:52:40Z"
+  }
+}
