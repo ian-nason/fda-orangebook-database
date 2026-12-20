@@ -1,0 +1,42 @@
+repo: Nason/fda-orangebook-database
+file: fda-orangebook.duckdb
+pretty_name: FDA Orange Book
+license: other
+license_name: us-government-works-fda
+license_link: https://www.fda.gov/about-fda/about-website/website-policies
+tags: [fda, drugs, orange-book, patents, exclusivity, therapeutic-equivalence]
+size_category: 10K<n<100K
+intro: |
+  The three bulk data files behind FDA's *Approved Drug Products with
+  Therapeutic Equivalence Evaluations* (the Orange Book), 2026_11 edition
+  (EOBZIP_2026_11.zip, FDA Last-Modified 2026-12-11, retrieved 2026-12-20):
+  49,166 approved products, 22,833 listed-patent records and 2,480 marketing
+  exclusivity records, loaded losslessly from the official tilde-delimited
+  ASCII files.
+
+  Products grain is one row per application x product number (verified unique);
+  patent and exclusivity are many-per-product and are NOT deduplicated. Exact
+  duplicate source rows are preserved and measured (54 duplicated exclusivity
+  row-values, 74 excess copies in this edition). Identifiers stay TEXT with
+  leading zeros intact; source date text is verbatim with `*_parsed` DATE
+  companions (NULL for blanks and the sentinel "Approved Prior to Jan 1,
+  1982"); `source_line` preserves source order.
+
+  This is a fresh-implementation build of the current official edition from the
+  [FDA Orange Book Data Files page](https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files).
+  It does not reproduce the earlier private 2026-10 build, whose source ZIP was
+  discarded; both source identities are recorded in the repository's evidence.
+  Differences from that edition's totals (+176 products, +234 patents, +18
+  exclusivities) are ordinary monthly Orange Book change.
+quick_start_sql: |
+  SELECT p.trade_name, p.applicant, p.approval_date, x.exclusivity_code, x.exclusivity_date
+  FROM db.products p
+  JOIN db.exclusivity x USING (appl_type, appl_no, product_no)
+  WHERE p.trade_name = 'OZEMPIC'
+  ORDER BY p.product_no, x.exclusivity_code;
+footer: |
+  US-government public-domain data; interpret therapeutic-equivalence codes and
+  patent/exclusivity listings with the Orange Book preface. Technical
+  metadata/audit tables are excluded from catalog counts. Build pipeline,
+  evidence receipts and validation records:
+  https://github.com/ian-nason/fda-orangebook-database

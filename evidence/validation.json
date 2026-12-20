@@ -1,0 +1,221 @@
+{
+  "built_at_utc": "2026-12-20T17:44:29.258824+00:00",
+  "edition_label": "2026_11",
+  "source": {
+    "source_page": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+    "url": "https://www.fda.gov/media/76860/download?attachment",
+    "bytes": 1110221,
+    "sha256": "6fcd9fda20cbfde1f089722b80e90cb1b5ff57d772685205c68b16eef9f920da",
+    "last_modified": "Fri, 11 Dec 2026 17:28:09 GMT",
+    "content_disposition": "inline; filename=EOBZIP_2026_11.zip",
+    "retrieved_at_utc": "2026-12-20T17:39:12+00:00",
+    "retrieval_tool": "curl, User-Agent 'datapond-build/0.1 (dataset archival)'",
+    "discarded_predecessor_zip": {
+      "bytes": 1104034,
+      "sha256": "d4dbc9d85df4fbd78c5e448f130a55b05054f529d2054a46df10735437792241",
+      "note": "historical 2026-10 bulk build source; discarded without an immutable locator; NOT this build's source"
+    },
+    "matches_discarded_predecessor": false
+  },
+  "tables": {
+    "products": {
+      "source_file": "products.txt",
+      "source_columns": [
+        "Ingredient",
+        "DF;Route",
+        "Trade_Name",
+        "Applicant",
+        "Strength",
+        "Appl_Type",
+        "Appl_No",
+        "Product_No",
+        "TE_Code",
+        "Approval_Date",
+        "RLD",
+        "RS",
+        "Type",
+        "Applicant_Full_Name"
+      ],
+      "db_columns": [
+        "ingredient",
+        "df_route",
+        "trade_name",
+        "applicant",
+        "strength",
+        "appl_type",
+        "appl_no",
+        "product_no",
+        "te_code",
+        "approval_date",
+        "rld",
+        "rs",
+        "type",
+        "applicant_full_name"
+      ],
+      "raw_bytes": 7568466,
+      "physical_lines": 49167,
+      "data_rows": 49166,
+      "excluded_lines": 0,
+      "duplicate_row_groups": 0,
+      "duplicate_excess_rows": 0,
+      "duplicate_multiplicities": {},
+      "loaded_rows": 49166,
+      "line_reconciliation": {
+        "physical_lines": 49167,
+        "header_lines": 1,
+        "data_lines": 49166,
+        "excluded_lines": 0,
+        "balances": true
+      }
+    },
+    "patent": {
+      "source_file": "patent.txt",
+      "source_columns": [
+        "Appl_Type",
+        "Appl_No",
+        "Product_No",
+        "Patent_No",
+        "Patent_Expire_Date_Text",
+        "Drug_Substance_Flag",
+        "Drug_Product_Flag",
+        "Patent_Use_Code",
+        "Delist_Flag",
+        "Submission_Date"
+      ],
+      "db_columns": [
+        "appl_type",
+        "appl_no",
+        "product_no",
+        "patent_no",
+        "patent_expire_date_text",
+        "drug_substance_flag",
+        "drug_product_flag",
+        "patent_use_code",
+        "delist_flag",
+        "submission_date"
+      ],
+      "raw_bytes": 1263359,
+      "physical_lines": 22834,
+      "data_rows": 22833,
+      "excluded_lines": 0,
+      "duplicate_row_groups": 0,
+      "duplicate_excess_rows": 0,
+      "duplicate_multiplicities": {},
+      "loaded_rows": 22833,
+      "line_reconciliation": {
+        "physical_lines": 22834,
+        "header_lines": 1,
+        "data_lines": 22833,
+        "excluded_lines": 0,
+        "balances": true
+      }
+    },
+    "exclusivity": {
+      "source_file": "exclusivity.txt",
+      "source_columns": [
+        "Appl_Type",
+        "Appl_No",
+        "Product_No",
+        "Exclusivity_Code",
+        "Exclusivity_Date"
+      ],
+      "db_columns": [
+        "appl_type",
+        "appl_no",
+        "product_no",
+        "exclusivity_code",
+        "exclusivity_date"
+      ],
+      "raw_bytes": 79714,
+      "physical_lines": 2481,
+      "data_rows": 2480,
+      "excluded_lines": 0,
+      "duplicate_row_groups": 54,
+      "duplicate_excess_rows": 74,
+      "duplicate_multiplicities": {
+        "3": 20,
+        "2": 34
+      },
+      "loaded_rows": 2480,
+      "line_reconciliation": {
+        "physical_lines": 2481,
+        "header_lines": 1,
+        "data_lines": 2480,
+        "excluded_lines": 0,
+        "balances": true
+      }
+    }
+  },
+  "gates": {
+    "line_reconciliation_balances": true,
+    "products_grain_unique": true,
+    "leading_zero_appl_no_present": true,
+    "all_nonsentinel_dates_parsed": true,
+    "spot_checks_pass": true,
+    "duplicates_measured_and_preserved": true
+  },
+  "grain": {
+    "products": "one row per (appl_type, appl_no, product_no); verified unique",
+    "patent": "many rows per product (one per listed patent/use-code pairing); NOT deduplicated",
+    "exclusivity": "many rows per product (one per exclusivity code/date); source duplicate rows preserved"
+  },
+  "counts_by_appl_type": {
+    "products": {
+      "A": 38207,
+      "N": 10959
+    },
+    "patent": {
+      "N": 22833
+    },
+    "exclusivity": {
+      "A": 107,
+      "N": 2373
+    }
+  },
+  "leading_zero_appl_no_rows": 28422,
+  "pre_1982_sentinel_rows": 5873,
+  "spot_checks": [
+    {
+      "check": "LIPITOR 10mg (NDA 020702/001) approved Dec 17, 1996",
+      "passed": true
+    },
+    {
+      "check": "OZEMPIC (NDA 209637/001) approved Dec 5, 2017 by NOVO",
+      "passed": true
+    },
+    {
+      "check": "NDA 209637 has listed patents",
+      "passed": true
+    },
+    {
+      "check": "NDA 209637 product 001 holds I-961 exclusivity to Jan 28, 2028",
+      "passed": true
+    }
+  ],
+  "duplicate_preservation": {
+    "products": {
+      "duplicate_row_groups": 0,
+      "duplicate_excess_rows": 0,
+      "duplicate_multiplicities": {}
+    },
+    "patent": {
+      "duplicate_row_groups": 0,
+      "duplicate_excess_rows": 0,
+      "duplicate_multiplicities": {}
+    },
+    "exclusivity": {
+      "duplicate_row_groups": 54,
+      "duplicate_excess_rows": 74,
+      "duplicate_multiplicities": {
+        "3": 20,
+        "2": 34
+      }
+    }
+  },
+  "database": {
+    "path": "fda-orangebook.duckdb",
+    "bytes": 3944448,
+    "sha256": "539b249fcdb929d8a7c5d2aa9e6bd0e0697a191e2557442eb1ea62d0d9f86ca6"
+  },
+  "status": "passed"
+}

@@ -1,0 +1,16 @@
+{
+  "products": {
+    "rows_compared": 49166,
+    "byte_identical": true
+  },
+  "patent": {
+    "rows_compared": 22833,
+    "byte_identical": true
+  },
+  "exclusivity": {
+    "rows_compared": 2480,
+    "byte_identical": true
+  },
+  "description": "Every source data row reconstructed from the database (raw columns joined by '~', ordered by source_line) compared byte-for-byte with the extracted source files.",
+  "checked_at_utc": "2026-12-20T17:51:31.568018+00:00"
+}
