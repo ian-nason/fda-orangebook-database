@@ -14,21 +14,13 @@ exclusivity records.
 | `patent` | patent.txt | 22,833 | many per product (patent x use code); not deduplicated |
 | `exclusivity` | exclusivity.txt | 2,480 | many per product; exact source duplicates preserved |
 
-## Provenance (read this)
+## Provenance
 
-This is a **new, fresh-implementation build of the current official edition**,
-selected explicitly from the FDA [Orange Book Data Files
+This build loads the current official edition, selected from the FDA
+[Orange Book Data Files
 page](https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files).
-A historical private bulk build labeled `2026_10` (content modified 2026-11-13;
-48,990 products / 22,599 patents / 2,462 exclusivities) previously existed, but
-its exact source ZIP (1,104,034 bytes, sha256 `d4dbc9d8…7792241`) was discarded
-without an immutable locator and its builder code is unrecoverable. This build
-does **not** reproduce it. The current ZIP is a different, newer edition
-(1,110,221 bytes, sha256 `6fcd9fda…f920da`); both identities are recorded in
-[`evidence/source-receipt.json`](evidence/source-receipt.json). Against those
-historical anchors this edition adds +176 products, +234 patent rows and +18
-exclusivity rows — ordinary month-over-month Orange Book growth, not a
-discrepancy.
+The exact source ZIP identity (1,110,221 bytes, sha256 `6fcd9fda…f920da`) is
+recorded in [`evidence/source-receipt.json`](evidence/source-receipt.json).
 
 ## Preservation rules
 
@@ -36,8 +28,7 @@ discrepancy.
   rows in the source are **kept and measured**, never deduplicated: this
   edition has 54 duplicated row-values in `exclusivity` carrying 74 excess
   copies (34 rows appear twice, 20 appear three times); `products` and
-  `patent` have none. (The old 2026-10 audit also recorded 74 excess
-  duplicate rows.)
+  `patent` have none.
 - Identifiers (`appl_no`, `product_no`, `patent_no`) stay TEXT; leading zeros
   survive (e.g. `appl_no = '020702'`).
 - Source date text (`Mon D, YYYY`) is preserved verbatim; `*_parsed` DATE
